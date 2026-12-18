@@ -103,7 +103,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine - low stock order" sap:VirtualizedContainerService.HintSize="596,372" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine - low stock order" sap:VirtualizedContainerService.HintSize="844.8000000000001,353.6" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -340,7 +340,7 @@
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">235,220</av:Point>
-                    <av:Size x:Key="ShapeSize">150.4,60</av:Size>
+                    <av:Size x:Key="ShapeSize">149.6,60</av:Size>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -431,7 +431,7 @@
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">635,510</av:Point>
-                            <av:Size x:Key="ShapeSize">150.4,60</av:Size>
+                            <av:Size x:Key="ShapeSize">149.6,60</av:Size>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
@@ -558,6 +558,9 @@
                                 <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
+                            <Transition.Condition>
+                              <Literal x:TypeArguments="x:Boolean" DisplayName="Literal" Value="True" />
+                            </Transition.Condition>
                             <Transition.To>
                               <State x:Name="__ReferenceID3" DisplayName="find next index" sap:VirtualizedContainerService.HintSize="155.2,60" sap2010:WorkflowViewState.IdRef="State_6">
                                 <State.Entry>

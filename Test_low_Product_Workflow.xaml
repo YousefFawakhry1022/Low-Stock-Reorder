@@ -125,7 +125,7 @@
           <OutArgument x:TypeArguments="x:Int32" x:Key="out_OrderQty">[intOrderQty]</OutArgument>
           <OutArgument x:TypeArguments="x:Double" x:Key="out_Cost">[dblCost]</OutArgument>
           <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[strStatus]</OutArgument>
-          <InArgument x:TypeArguments="x:Double" x:Key="in_UnitCost">[CDbl(UnitCost)]</InArgument>
+          <InArgument x:TypeArguments="x:Double" x:Key="in_UnitCost">[Double.Parse(UnitCost, Globalization.CultureInfo.InvariantCulture)]</InArgument>
           <InArgument x:TypeArguments="x:Int32" x:Key="in_ReorderLevel">[CInt(ReorderLevel)]</InArgument>
           <InArgument x:TypeArguments="x:Int32" x:Key="in_Qty">[CInt(Qty)]</InArgument>
         </ui:InvokeWorkflowFile.Arguments>
