@@ -103,7 +103,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine - low stock order" sap:VirtualizedContainerService.HintSize="844.8000000000001,442.4" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine - low stock order" sap:VirtualizedContainerService.HintSize="596,372" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -196,7 +196,7 @@
                         <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log Business Exception" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Warn" Message="[String.Format(&quot;Business Exception: {0} , Happend at {1}&quot;, BRE.Message , BRE.Source)]" />
+                    <ui:LogMessage DisplayName="Log Business Exception" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Error" Message="[String.Format(&quot;Business Exception: {0} , Happend at {1}&quot;, BRE.Message , BRE.Source)]" />
                   </Sequence>
                 </ActivityAction>
               </Catch>
@@ -219,7 +219,7 @@
                         <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log System Exception" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[String.Format(&quot;System Exception: {0} , Happend at {1}&quot;, SE.Message , SE.Source)]" />
+                    <ui:LogMessage DisplayName="Log System Exception" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Error" Message="[String.Format(&quot;System Exception: {0} , Happend at {1}&quot;, SE.Message , SE.Source)]" />
                   </Sequence>
                 </ActivityAction>
               </Catch>
@@ -340,7 +340,7 @@
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">235,220</av:Point>
-                    <av:Size x:Key="ShapeSize">149.6,60</av:Size>
+                    <av:Size x:Key="ShapeSize">150.4,60</av:Size>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
@@ -348,7 +348,7 @@
                   <Transition DisplayName="no low products found" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <av:PointCollection x:Key="ConnectorLocation">384.6,250 688.76,250 688.76,510</av:PointCollection>
+                        <av:PointCollection x:Key="ConnectorLocation">384.6,250 687.36,250 687.36,510</av:PointCollection>
                         <x:Int32 x:Key="SrcConnectionPointIndex">36</x:Int32>
                         <x:Int32 x:Key="DestConnectionPointIndex">26</x:Int32>
                       </scg:Dictionary>
@@ -357,7 +357,7 @@
                       <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="Not boolLowProduct" />
                     </Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="531.2,1424" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
                         <State.Entry>
                           <TryCatch DisplayName="Try Catch - check which state it came from" sap:VirtualizedContainerService.HintSize="486.4,1310.4" sap2010:WorkflowViewState.IdRef="TryCatch_10">
                             <TryCatch.Try>
@@ -431,7 +431,7 @@
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">635,510</av:Point>
-                            <av:Size x:Key="ShapeSize">153.6,60</av:Size>
+                            <av:Size x:Key="ShapeSize">150.4,60</av:Size>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
@@ -526,7 +526,7 @@
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:LogMessage DisplayName="Log System Exception" sap:VirtualizedContainerService.HintSize="477.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Warn" Message="[String.Format(&quot;System Exception at product {2} : {0} , Happend at {1}&quot;, SE.Message , SE.Source , dt_StockLow.Rows(0)(&quot;Product&quot;).ToString)]" />
+                                    <ui:LogMessage DisplayName="Log System Exception" sap:VirtualizedContainerService.HintSize="477.6,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Warn" Message="[String.Format(&quot;System Exception at product {2} : {0} , Happend at {1}&quot;, SE.Message , SE.Source , dt_StockLow.Rows(intIndex)(&quot;Product&quot;).ToString)]" />
                                   </Sequence>
                                 </ActivityAction>
                               </Catch>
@@ -550,16 +550,16 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <State.Transitions>
-                          <Transition DisplayName="move to next item" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_6">
+                          <Transition DisplayName="try next index" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_6">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                <av:PointCollection x:Key="ConnectorLocation">310.2,460 310.2,490 309.8,490 309.8,510</av:PointCollection>
+                                <av:PointCollection x:Key="ConnectorLocation">310.2,460 310.2,490 312.6,490 312.6,510</av:PointCollection>
                                 <x:Int32 x:Key="SrcConnectionPointIndex">39</x:Int32>
                                 <x:Int32 x:Key="DestConnectionPointIndex">38</x:Int32>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <Transition.To>
-                              <State x:Name="__ReferenceID3" DisplayName="find next item" sap:VirtualizedContainerService.HintSize="150.4,60" sap2010:WorkflowViewState.IdRef="State_6">
+                              <State x:Name="__ReferenceID3" DisplayName="find next index" sap:VirtualizedContainerService.HintSize="155.2,60" sap2010:WorkflowViewState.IdRef="State_6">
                                 <State.Entry>
                                   <TryCatch DisplayName="Try Catch - move to next index" sap:VirtualizedContainerService.HintSize="451.2,933.6" sap2010:WorkflowViewState.IdRef="TryCatch_9">
                                     <TryCatch.Try>
@@ -626,12 +626,12 @@
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <av:Point x:Key="ShapeLocation">235,510</av:Point>
-                                    <av:Size x:Key="ShapeSize">150.4,60</av:Size>
+                                    <av:Size x:Key="ShapeSize">155.2,60</av:Size>
                                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                                 <State.Transitions>
-                                  <Transition DisplayName="Next Item" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_7">
+                                  <Transition DisplayName="move to Next Item" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_7">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <av:PointCollection x:Key="ConnectorLocation">257.44,570 257.44,600 205,600 205,430 235,430</av:PointCollection>
@@ -649,7 +649,7 @@
                                   <Transition DisplayName="low Stock datatable finshed" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_8">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                        <av:PointCollection x:Key="ConnectorLocation">362.16,570 362.16,600 605,600 605,546 635,546</av:PointCollection>
+                                        <av:PointCollection x:Key="ConnectorLocation">366.92,570 366.92,600 605,600 605,546 635,546</av:PointCollection>
                                         <x:Int32 x:Key="SrcConnectionPointIndex">67</x:Int32>
                                         <x:Int32 x:Key="DestConnectionPointIndex">45</x:Int32>
                                       </scg:Dictionary>
@@ -676,7 +676,7 @@
           <Transition DisplayName="file is empty or can not be read" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <av:PointCollection x:Key="ConnectorLocation">396.6,160 750.2,160 750.2,510</av:PointCollection>
+                <av:PointCollection x:Key="ConnectorLocation">396.6,160 747.2,160 747.2,510</av:PointCollection>
                 <x:Int32 x:Key="SrcConnectionPointIndex">36</x:Int32>
                 <x:Int32 x:Key="DestConnectionPointIndex">58</x:Int32>
               </scg:Dictionary>
