@@ -110,7 +110,7 @@
           <av:PointCollection x:Key="ConnectorLocation">309.8,84.6 309.8,130</av:PointCollection>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <State x:Name="__ReferenceID3" DisplayName="State-reading excel" sap:VirtualizedContainerService.HintSize="173.6,60" sap2010:WorkflowViewState.IdRef="State_1">
+      <State x:Name="__ReferenceID3" DisplayName="State-reading excel" sap:VirtualizedContainerService.HintSize="531.2,2352" sap2010:WorkflowViewState.IdRef="State_1">
         <State.Entry>
           <TryCatch DisplayName="Try Catch-Reading stocks file" sap:VirtualizedContainerService.HintSize="486.4,1961.6" sap2010:WorkflowViewState.IdRef="TryCatch_3">
             <sap:WorkflowViewStateService.ViewState>
@@ -126,7 +126,7 @@
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:ReadRange AddHeaders="True" DataTable="[dt_Stock]" DisplayName="Read Stock file" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Stock" WorkbookPath="Stock.xlsx">
+                <ui:ReadRange AddHeaders="True" DataTable="[dt_Stock]" DisplayName="Read Stock file" sap:VirtualizedContainerService.HintSize="451.2,226.4" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Stock" WorkbookPath="[strStockFilePath]">
                   <ui:ReadRange.Range>
                     <InArgument x:TypeArguments="x:String">
                       <Literal x:TypeArguments="x:String" Value="" />
@@ -376,7 +376,7 @@
                       <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="boolLowProduct" />
                     </Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID2" DisplayName="find product info" sap:VirtualizedContainerService.HintSize="558.4,1139.2" sap2010:WorkflowViewState.IdRef="State_4">
+                      <State x:Name="__ReferenceID2" DisplayName="find product info" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_4">
                         <State.Entry>
                           <TryCatch DisplayName="Try Catch-get low file info" sap:VirtualizedContainerService.HintSize="513.6,798.4" sap2010:WorkflowViewState.IdRef="TryCatch_7">
                             <sap:WorkflowViewStateService.ViewState>
@@ -515,6 +515,11 @@
           </Variable.Default>
         </Variable>
         <Variable x:TypeArguments="x:Int32" Name="index" />
+        <Variable x:TypeArguments="x:String" Name="strStockFilePath">
+          <Variable.Default>
+            <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Data\Stock.xlsx&quot;" />
+          </Variable.Default>
+        </Variable>
       </StateMachine.Variables>
     </StateMachine>
   </Sequence>
