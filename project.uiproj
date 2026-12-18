@@ -1,0 +1,6 @@
+{
+  "Name": "Low-Stock Reorder",
+  "ProjectType": "Process",
+  "Description": "sprint 04 week 01 task",
+  "MainFile": "Main.xaml"
+}
