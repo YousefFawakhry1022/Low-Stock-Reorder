@@ -97,13 +97,13 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="633.6,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="838.8000000000001,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine" sap:VirtualizedContainerService.HintSize="1235.2,442.4" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+    <StateMachine InitialState="{x:Reference __ReferenceID4}" DisplayName="State Machine - low stock order" sap:VirtualizedContainerService.HintSize="844.8000000000001,442.4" sap2010:WorkflowViewState.IdRef="StateMachine_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -170,7 +170,7 @@
                           <x:Boolean x:Key="IsPinned">False</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
-                      <Throw Exception="[New UiPath.Core.BusinessRuleException(&quot;Stock File is Empty&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                      <Throw DisplayName="Throw Business Exception" Exception="[New UiPath.Core.BusinessRuleException(&quot;Stock File is Empty&quot;)]" sap:VirtualizedContainerService.HintSize="416,113.6" sap2010:WorkflowViewState.IdRef="Throw_2" />
                     </Sequence>
                   </If.Else>
                 </If>
@@ -287,7 +287,7 @@
                             <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <Assign sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_15">
+                        <Assign DisplayName="Assign first index" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="Assign_15">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:Int32">[intIndex]</OutArgument>
                           </Assign.To>
@@ -348,7 +348,7 @@
                   <Transition DisplayName="no low products found" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_3">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                        <av:PointCollection x:Key="ConnectorLocation">384.6,250 687.36,250 687.36,510</av:PointCollection>
+                        <av:PointCollection x:Key="ConnectorLocation">384.6,250 688.76,250 688.76,510</av:PointCollection>
                         <x:Int32 x:Key="SrcConnectionPointIndex">36</x:Int32>
                         <x:Int32 x:Key="DestConnectionPointIndex">26</x:Int32>
                       </scg:Dictionary>
@@ -357,9 +357,9 @@
                       <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="Not boolLowProduct" />
                     </Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="531.2,1288" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="Final State" sap:VirtualizedContainerService.HintSize="531.2,1424" sap2010:WorkflowViewState.IdRef="State_3" IsFinal="True">
                         <State.Entry>
-                          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="486.4,1174.4" sap2010:WorkflowViewState.IdRef="TryCatch_10">
+                          <TryCatch DisplayName="Try Catch - check which state it came from" sap:VirtualizedContainerService.HintSize="486.4,1310.4" sap2010:WorkflowViewState.IdRef="TryCatch_10">
                             <TryCatch.Try>
                               <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,951.2" sap2010:WorkflowViewState.IdRef="Sequence_40">
                                 <sap:WorkflowViewStateService.ViewState>
@@ -404,14 +404,15 @@
                               <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_11">
                                 <ActivityAction x:TypeArguments="s:Exception">
                                   <ActivityAction.Argument>
-                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="SE" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,89.6" sap2010:WorkflowViewState.IdRef="Sequence_43">
+                                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="484.8,225.6" sap2010:WorkflowViewState.IdRef="Sequence_43">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
+                                    <ui:LogMessage DisplayName="Log System Exception" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_20" Level="Warn" Message="[String.Format(&quot;System Exception: {0} , Happend at {1}&quot;, SE.Message , SE.Source)]" />
                                   </Sequence>
                                 </ActivityAction>
                               </Catch>
@@ -430,7 +431,7 @@
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <av:Point x:Key="ShapeLocation">635,510</av:Point>
-                            <av:Size x:Key="ShapeSize">149.6,60</av:Size>
+                            <av:Size x:Key="ShapeSize">153.6,60</av:Size>
                             <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
@@ -468,7 +469,7 @@
                                 <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="find_low_product_info - Invoke Workflow File (find_low_product_info.xaml)" sap:VirtualizedContainerService.HintSize="477.6,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="find_low_product_info.xaml">
                                   <ui:InvokeWorkflowFile.Arguments>
                                     <OutArgument x:TypeArguments="x:Int32" x:Key="out_OrderQty">[intOrderQty]</OutArgument>
-                                    <OutArgument x:TypeArguments="x:Double" x:Key="out_Cost">[dbl_Cost]</OutArgument>
+                                    <OutArgument x:TypeArguments="x:Double" x:Key="out_Cost">[dblCost]</OutArgument>
                                     <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[strStatus]</OutArgument>
                                     <InArgument x:TypeArguments="x:Double" x:Key="in_UnitCost">[CDbl(dt_StockLow.Rows(intIndex)("UnitCost").ToString)]</InArgument>
                                     <InArgument x:TypeArguments="x:Int32" x:Key="in_ReorderLevel">[CInt(dt_StockLow.Rows(intIndex)("ReorderLevel").ToString)]</InArgument>
@@ -491,7 +492,7 @@
                                           <OutArgument x:TypeArguments="x:Object">[dt_StockLow.Rows(intIndex)("Cost")]</OutArgument>
                                         </ui:AssignOperation.To>
                                         <ui:AssignOperation.Value>
-                                          <InArgument x:TypeArguments="x:Object">[dbl_Cost]</InArgument>
+                                          <InArgument x:TypeArguments="x:Object">[dblCost]</InArgument>
                                         </ui:AssignOperation.Value>
                                       </ui:AssignOperation>
                                       <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
@@ -675,7 +676,7 @@
           <Transition DisplayName="file is empty or can not be read" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <av:PointCollection x:Key="ConnectorLocation">396.6,160 747.2,160 747.2,510</av:PointCollection>
+                <av:PointCollection x:Key="ConnectorLocation">396.6,160 750.2,160 750.2,510</av:PointCollection>
                 <x:Int32 x:Key="SrcConnectionPointIndex">36</x:Int32>
                 <x:Int32 x:Key="DestConnectionPointIndex">58</x:Int32>
               </scg:Dictionary>
@@ -695,7 +696,7 @@
       <x:Reference>__ReferenceID3</x:Reference>
       <StateMachine.Variables>
         <Variable x:TypeArguments="x:Int32" Name="intOrderQty" />
-        <Variable x:TypeArguments="x:Double" Name="dbl_Cost" />
+        <Variable x:TypeArguments="x:Double" Name="dblCost" />
         <Variable x:TypeArguments="x:String" Name="strStatus" />
         <Variable x:TypeArguments="x:Boolean" Name="boolLowProduct" />
         <Variable x:TypeArguments="sd:DataTable" Default="[New DataTable]" Name="dt_StockLow" />
